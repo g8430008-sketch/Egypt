@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronicles of Egypt - A Journey Through Time</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --deep-gold: #B8941F;
+            --egyptian-blue: #1034A6;
+            --papyrus: #F4E4C1;
+            --desert-sand: #E6D5AC;
+            --night-sky: #0B1026;
+            --hieroglyph-bg: #1A1A2E;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: var(--night-sky);
+            color: var(--papyrus);
+            overflow-x: hidden;
+        }
+        
+        .font-cinzel {
+            font-family: 'Cinzel', serif;
+        }
+        
+        .font-inter {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Grain Texture Overlay */
+        .grain-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--night-sky);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, #0B1026 0%, #1a1f3a 50%, #2d1b4e 100%);
+            z-index: 1;
+        }
+        
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, rgba(255,255,255,0.6), rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            opacity: 0.5;
+            animation: twinkle 5s ease-in-out infinite;
+            z-index: 2;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        .moon {
+            position: absolute;
+            top: 10%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: radial-gradient(circle at 30% 30%, #fff, #f0e6d2);
+            border-radius: 50%;
+            box-shadow: 0 0 60px rgba(255, 255, 255, 0.3), 0 0 100px rgba(255, 255, 255, 0.1);
+            z-index: 2;
+        }
+        
+        .pyramid-silhouette {
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 300px solid transparent;
+            border-right: 300px solid transparent;
+            border-bottom: 400px solid rgba(0, 0, 0, 0.3);
+            z-index: 3;
+            filter: blur(2px);
+        }
+        
+        .pyramid-silhouette::before {
+            content: '';
+            position: absolute;
+            left: -200px;
+            top: 100px;
+            width: 0;
+            height: 0;
+            border-left: 200px solid transparent;
+            border-right: 200px solid transparent;
+            border-bottom: 300px solid rgba(0, 0, 0, 0.2);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(3rem, 10vw, 8rem);
+            font-weight: 800;
+            letter-spacing: 0.2em;
+            background: linear-gradient(135deg, #D4AF37 0%, #F4E4C1 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            color: var(--desert-sand);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            opacity: 0;
+        }
+        
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(to bottom, var(--gold), transparent);
+            margin: 0 auto;
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes scrollPulse {
+            0%, 100% { transform: scaleY(1); opacity: 1; }
+            50% { transform: scaleY(0.5); opacity: 0.5; }
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            position: relative;
+            padding: 10rem 0;
+            background: linear-gradient(to bottom, #0B1026, #1a1f3a);
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--gold), var(--gold), transparent);
+            transform: translateX(-50%);
+        }
+        
+        .timeline-progress {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 2px;
+            height: 0%;
+            background: var(--gold);
+            transform: translateX(-50%);
+            box-shadow: 0 0 20px var(--gold);
+        }
+        
+        .era-card {
+            position: relative;
+            width: 45%;
+            margin: 8rem 0;
+            padding: 3rem;
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.5s ease;
+        }
+        
+        .era-card:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(212, 175, 55, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .era-card:nth-child(odd) {
+            margin-left: 5%;
+        }
+        
+        .era-card:nth-child(even) {
+            margin-left: 50%;
+        }
+        
+        .era-marker {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: var(--gold);
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 20px var(--gold);
+        }
+        
+        .era-card:nth-child(odd) .era-marker {
+            right: -12.5%;
+        }
+        
+        .era-card:nth-child(even) .era-marker {
+            left: -12.5%;
+        }
+        
+        .era-date {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 0.9rem;
+            letter-spacing: 0.2em;
+            margin-bottom: 0.5rem;
+        }
+        
+        .era-title {
+            font-size: 2.5rem;
+            color: var(--papyrus);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .era-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: rgba(244, 228, 193, 0.8);
+            margin-bottom: 1.5rem;
+        }
+        
+        .era-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 1.5rem;
+            filter: sepia(20%) contrast(1.1);
+            transition: transform 0.5s ease;
+        }
+        
+        .era-card:hover .era-image {
+            transform: scale(1.02);
+        }
+        
+        .key-facts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .fact-item {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 0.8rem;
+            border-radius: 4px;
+            border-left: 2px solid var(--gold);
+            font-size: 0.9rem;
+        }
+        
+        /* Interactive Map Section */
+        .map-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(to bottom, #1a1f3a, #0B1026);
+            position: relative;
+        }
+        
+        .map-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .egypt-map {
+            width: 100%;
+            height: 600px;
+            background: radial-gradient(ellipse at center, #2d1b4e 0%, #0B1026 70%);
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+        
+        .nile-river {
+            position: absolute;
+            left: 50%;
+            top: 10%;
+            width: 8px;
+            height: 80%;
+            background: linear-gradient(to bottom, #4A90E2, #357ABD);
+            transform: translateX(-50%);
+            border-radius: 4px;
+            box-shadow: 0 0 20px rgba(74, 144, 226, 0.5);
+            animation: riverFlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes riverFlow {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; }
+        }
+        
+        .location-marker {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--gold);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #0B1026;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+            z-index: 10;
+        }
+        
+        .location-marker:hover {
+            transform: scale(1.3);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.8);
+        }
+        
+        .location-popup {
+            position: absolute;
+            background: rgba(26, 26, 46, 0.95);
+            border: 1px solid var(--gold);
+            padding: 1.5rem;
+            border-radius: 8px;
+            width: 280px;
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            z-index: 20;
+            backdrop-filter: blur(10px);
+        }
+        
+        .location-popup.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: translateY(0);
+        }
+        
+        /* Pharaoh Gallery */
+        .pharaoh-section {
+            padding: 8rem 2rem;
+            background: #0B1026;
+        }
+        
+        .pharaoh-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .pharaoh-card {
+            position: relative;
+            height: 450px;
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.8), rgba(45, 27, 78, 0.8));
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease;
+        }
+        
+        .pharaoh-card:hover {
+            transform: rotateY(10deg) rotateX(5deg) translateY(-10px);
+        }
+        
+        .pharaoh-image {
+            width: 100%;
+            height: 60%;
+            object-fit: cover;
+            mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+        }
+        
+        .pharaoh-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            background: linear-gradient(to top, rgba(11, 16, 38, 0.95), transparent);
+        }
+        
+        .pharaoh-name {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+        }
+        
+        .pharaoh-title {
+            font-size: 0.9rem;
+            color: var(--desert-sand);
+            letter-spacing: 0.1em;
+        }
+        
+        /* Hieroglyph Decoder */
+        .hieroglyph-section {
+            padding: 8rem 2rem;
+            background: linear-gradient(to bottom, #0B1026, #1a1f3a);
+        }
+        
+        .hieroglyph-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 1.5rem;
+            max-width: 800px;
+            margin: 3rem auto;
+        }
+        
+        .hieroglyph-item {
+            aspect-ratio: 1;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hieroglyph-item:hover {
+            background: rgba(212, 175, 55, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+        
+        .hieroglyph-symbol {
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .hieroglyph-meaning {
+            font-size: 0.8rem;
+            color: var(--desert-sand);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        
+        .hieroglyph-item:hover .hieroglyph-meaning {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        .footer {
+            padding: 4rem 2rem;
+            background: #050714;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .timeline-line, .timeline-progress {
+                left: 20px;
+            }
+            .era-card {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+            }
+            .era-marker {
+                left: -40px !important;
+                right: auto !important;
+            }
+            .pyramid-silhouette {
+                border-left-width: 150px;
+                border-right-width: 150px;
+                border-bottom-width: 200px;
+            }
+        }
+        
+        /* Loading Animation */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0B1026;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.5s ease;
+        }
+        
+        .loader.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        .loader-text {
+            font-family: 'Cinzel', serif;
+            font-size: 2rem;
+            color: var(--gold);
+            letter-spacing: 0.5em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Grain Overlay -->
+    <div class="grain-overlay"></div>
+    
+    <!-- Loader -->
+    <div class="loader" id="loader">
+        <div class="loader-text">EGYPT</div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-bg"></div>
+        <div class="stars"></div>
+        <div class="moon"></div>
+        <div class="pyramid-silhouette"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title font-cinzel">EGYPT</h1>
+            <p class="hero-subtitle">Crucible of Civilization</p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <p class="text-xs tracking-widest mt-4 text-yellow-600 font-inter">SCROLL TO EXPLORE</p>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="py-24 px-6 bg-gradient-to-b from-[#0B1026] to-[#1a1f3a]">
+        <div class="max-w-4xl mx-auto text-center">
+            <p class="text-2xl md:text-3xl leading-relaxed text-[#E6D5AC] font-light italic opacity-0" id="intro-text">
+                "For nearly 3,000 years, Egypt stood as the world's first nation-state, 
+                a civilization of unparalleled longevity that forged the concepts of divinity, 
+                kingship, and eternal life that would echo through the ages."
+            </p>
+            <div class="mt-12 flex justify-center items-center gap-4 opacity-0" id="intro-stats">
+                <div class="text-center px-8 border-r border-[#D4AF37]/30">
+                    <div class="text-4xl font-cinzel text-[#D4AF37]">3000</div>
+                    <div class="text-sm tracking-widest text-[#E6D5AC]/70 mt-2">YEARS OF PHARAOHS</div>
+                </div>
+                <div class="text-center px-8 border-r border-[#D4AF37]/30">
+                    <div class="text-4xl font-cinzel text-[#D4AF37]">31</div>
+                    <div class="text-sm tracking-widest text-[#E6D5AC]/70 mt-2">DYNASTIES</div>
+                </div>
+                <div class="text-center px-8">
+                    <div class="text-4xl font-cinzel text-[#D4AF37]">100+</div>
+                    <div class="text-sm tracking-widest text-[#E6D5AC]/70 mt-2">PYRAMIDS</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline-section" id="timeline">
+        <div class="timeline-line"></div>
+        <div class="timeline-progress" id="timelineProgress"></div>
+        
+        <div class="max-w-6xl mx-auto px-6 relative">
+            <h2 class="text-5xl md:text-6xl font-cinzel text-center mb-24 text-[#D4AF37]">Chronicles of Time</h2>
+            
+            <!-- Early Dynastic -->
+            <div class="era-card" data-era="early">
+                <div class="era-marker"></div>
+                <div class="era-date">c. 3100 — 2686 BCE</div>
+                <h3 class="era-title font-cinzel">Early Dynastic Period</h3>
+                <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=800&q=80" alt="Narmer Palette" class="era-image">
+                <p class="era-description">
+                    The unification of Upper and Lower Egypt under King Narmer marked the birth of the world's first nation-state. 
+                    The capital at Memphis became the administrative heart of a civilization that would endure for three millennia.
+                </p>
+                <div class="key-facts">
+                    <div class="fact-item font-inter">First Dynasty established</div>
+                    <div class="fact-item font-inter">Hieroglyphic writing invented</div>
+                    <div class="fact-item font-inter">Memphis founded</div>
+                </div>
+            </div>
+
+            <!-- Old Kingdom -->
+            <div class="era-card" data-era="old">
+                <div class="era-marker"></div>
+                <div class="era-date">c. 2686 — 2181 BCE</div>
+                <h3 class="era-title font-cinzel">The Old Kingdom</h3>
+                <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=800&q=80" alt="Great Pyramid" class="era-image">
+                <p class="era-description">
+                    The "Age of the Pyramids" saw the construction of the Great Pyramid of Giza—the only surviving Wonder of the Ancient World. 
+                    Pharaohs were worshipped as living gods, and the sun cult of Ra dominated religious life.
+                </p>
+                <div class="key-facts">
+                    <div class="fact-item font-inter">Great Pyramid built (c. 2560 BCE)</div>
+                    <div class="fact-item font-inter">Sphinx constructed</div>
+                    <div class="fact-item font-inter">First mummification</div>
+                </div>
+            </div>
+
+            <!-- Middle Kingdom -->
+            <div class="era-card" data-era="middle">
+                <div class="era-marker"></div>
+                <div class="era-date">c. 2055 — 1650 BCE</div>
+                <h3 class="era-title font-cinzel">The Middle Kingdom</h3>
+                <img src="https://images.unsplash.com/photo-1539650116455-251d9a063595?w=800&q=80" alt="Temple of Karnak" class="era-image">
+                <p class="era-description">
+                    A classical age of literature and expansion. Pharaohs focused on public works and irrigation, while Egyptian 
+                    literature flourished with works like "The Tale of Sinuhe." The cult of Osiris promised resurrection for all.
+                </p>
+                <div class="key-facts">
+                    <div class="fact-item font-inter">Classical literature period</div>
+                    <div class="fact-item font-inter">Expansion into Nubia</div>
+                    <div class="fact-item font-inter">Osiris cult popularized</div>
+                </div>
+            </div>
+
+            <!-- New Kingdom -->
+            <div class="era-card" data-era="new">
+                <div class="era-marker"></div>
+                <div class="era-date">c. 1550 — 1070 BCE</div>
+                <h3 class="era-title font-cinzel">The New Kingdom</h3>
+                <img src="https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=800&q=80" alt="Valley of the Kings" class="era-image">
+                <p class="era-description">
+                    Egypt's imperial age. Pharaohs like Hatshepsut, Akhenaten, and Ramesses II transformed the nation. 
+                    The Valley of the Kings became the royal necropolis, while temples at Karnak and Luxor reached monumental scale.
+                </p>
+                <div class="key-facts">
+                    <div class="fact-item font-inter">Hatshepsut's reign</div>
+                    <div class="fact-item font-inter">Akhenaten's monotheism</div>
+                    <div class="fact-item font-inter">Battle of Kadesh</div>
+                </div>
+            </div>
+
+            <!-- Late Period -->
+            <div class="era-card" data-era="late">
+                <div class="era-marker"></div>
+                <div class="era-date">664 — 332 BCE</div>
+                <h3 class="era-title font-cinzel">The Late Period</h3>
+                <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=800&q=80" alt="Alexander the Great" class="era-image">
+                <p class="era-description">
+                    A time of foreign rule and revival. The Persians conquered Egypt twice, but native pharaohs briefly restored independence. 
+                    Alexander the Great's conquest in 332 BCE ushered in the Ptolemaic dynasty and the Hellenistic age.
+                </p>
+                <div class="key-facts">
+                    <div class="fact-item font-inter">Saite Renaissance</div>
+                    <div class="fact-item font-inter">Persian conquest</div>
+                    <div class="fact-item font-inter">Alexander's arrival</div>
+                </div>
+            </div>
+
+            <!-- Ptolemaic -->
+            <div class="era-card" data-era="ptolemaic">
+                <div class="era-marker"></div>
+                <div class="era-date">332 — 30 BCE</div>
+                <h3 class="era-title font-cinzel">Ptolemaic Egypt</h3>
+                <img src="https://images.unsplash.com/photo-1566194305993-2f9b6e7e3e2b?w=800&q=80" alt="Cleopatra" class="era-image">
+                <p class="era-description">
+                    Greek pharaohs ruled Egypt, blending Hellenistic and Egyptian culture. The Library of Alexandria and the Lighthouse 
+                    marked this as an age of learning. Cleopatra VII, the last pharaoh, died in 30 BCE, ending 3,000 years of dynastic rule.
+                </p>
+                <div class="key-facts">
+                    <div class="fact-item font-inter">Library of Alexandria</div>
+                    <div class="fact-item font-inter">Rosetta Stone created</div>
+                    <div class="fact-item font-inter">Death of Cleopatra</div>
+                </div>
+            </div>
+
+            <!-- Modern -->
+            <div class="era-card" data-era="modern">
+                <div class="era-marker"></div>
+                <div class="era-date">1952 — Present</div>
+                <h3 class="era-title font-cinzel">Modern Egypt</h3>
+                <img src="https://images.unsplash.com/photo-1570989086575-5033633f2c37?w=800&q=80" alt="Cairo" class="era-image">
+                <p class="era-description">
+                    The 1952 Revolution overthrew the monarchy, establishing a republic. Under Nasser, Egypt led the Arab world. 
+                    Today, Egypt stands as the most populous Arab nation, guardian of ancient treasures and modern geopolitical crossroads.
+                </p>
+                <div class="key-facts">
+                    <div class="fact-item font-inter">1952 Revolution</div>
+                    <div class="fact-item font-inter">Suez Canal nationalized</div>
+                    <div class="fact-item font-inter">Arab Spring 2011</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Map -->
+    <section class="map-section">
+        <div class="map-container">
+            <h2 class="text-5xl font-cinzel text-center mb-12 text-[#D4AF37]">The Nile Valley</h2>
+            <p class="text-center text-[#E6D5AC]/80 mb-12 max-w-2xl mx-auto font-inter">
+                Explore the key sites of ancient Egypt. Click on the markers to discover the wonders of the Two Lands.
+            </p>
+            
+            <div class="egypt-map" id="egyptMap">
+                <div class="nile-river"></div>
+                
+                <!-- Alexandria -->
+                <div class="location-marker" style="top: 5%; left: 45%;" onclick="showLocation('alexandria')">A</div>
+                <div class="location-popup" id="popup-alexandria" style="top: 10%; left: 50%;">
+                    <h4 class="font-cinzel text-[#D4AF37] text-xl mb-2">Alexandria</h4>
+                    <p class="text-sm text-[#E6D5AC]/80">Founded by Alexander the Great. Home to the Library and the Lighthouse—one of the Seven Wonders.</p>
+                </div>
+
+                <!-- Giza -->
+                <div class="location-marker" style="top: 25%; left: 48%;" onclick="showLocation('giza')">G</div>
+                <div class="location-popup" id="popup-giza" style="top: 30%; left: 52%;">
+                    <h4 class="font-cinzel text-[#D4AF37] text-xl mb-2">Giza</h4>
+                    <p class="text-sm text-[#E6D5AC]/80">The Great Pyramid, Sphinx, and pyramids of Khafre and Menkaure. The eternal glory of the Old Kingdom.</p>
+                </div>
+
+                <!-- Memphis -->
+                <div class="location-marker" style="top: 35%; left: 47%;" onclick="showLocation('memphis')">M</div>
+                <div class="location-popup" id="popup-memphis" style="top: 40%; left: 51%;">
+                    <h4 class="font-cinzel text-[#D4AF37] text-xl mb-2">Memphis</h4>
+                    <p class="text-sm text-[#E6D5AC]/80">The ancient capital. "White Walls" founded by Menes. Center of the Old Kingdom.</p>
+                </div>
+
+                <!-- Luxor/Thebes -->
+                <div class="location-marker" style="top: 60%; left: 52%;" onclick="showLocation('luxor')">L</div>
+                <div class="location-popup" id="popup-luxor" style="top: 65%; left: 56%;">
+                    <h4 class="font-cinzel text-[#D4AF37] text-xl mb-2">Luxor (Thebes)</h4>
+                    <p class="text-sm text-[#E6D5AC]/80">The great city of the New Kingdom. Karnak and Luxor temples. Valley of the Kings across the river.</p>
+                </div>
+
+                <!-- Abu Simbel -->
+                <div class="location-marker" style="top: 85%; left: 55%;" onclick="showLocation('abusimbel')">AS</div>
+                <div class="location-popup" id="popup-abusimbel" style="top: 75%; left: 59%;">
+                    <h4 class="font-cinzel text-[#D4AF37] text-xl mb-2">Abu Simbel</h4>
+                    <p class="text-sm text-[#E6D5AC]/80">Ramesses II's rock-cut temple. Four colossal statues guard the entrance to eternity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pharaoh Gallery -->
+    <section class="pharaoh-section">
+        <div class="max-w-6xl mx-auto px-6">
+            <h2 class="text-5xl font-cinzel text-center mb-16 text-[#D4AF37]">The Immortals</h2>
+            
+            <div class="pharaoh-grid">
+                <div class="pharaoh-card">
+                    <img src="https://images.unsplash.com/photo-1566194305993-2f9b6e7e3e2b?w=600&q=80" alt="Narmer" class="pharaoh-image">
+                    <div class="pharaoh-info">
+                        <h3 class="pharaoh-name">Narmer</h3>
+                        <p class="pharaoh-title">The Unifier (c. 3100 BCE)</p>
+                        <p class="text-sm text-[#E6D5AC]/70 mt-2">United Upper and Lower Egypt, creating the first dynasty.</p>
+                    </div>
+                </div>
+
+                <div class="pharaoh-card">
+                    <img src="https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?w=600&q=80" alt="Khufu" class="pharaoh-image">
+                    <div class="pharaoh-info">
+                        <h3 class="pharaoh-name">Khufu</h3>
+                        <p class="pharaoh-title">The Pyramid Builder (c. 2589 BCE)</p>
+                        <p class="text-sm text-[#E6D5AC]/70 mt-2">Commissioned the Great Pyramid of Giza, the largest pyramid ever built.</p>
+                    </div>
+                </div>
+
+                <div class="pharaoh-card">
+                    <img src="https://images.unsplash.com/photo-1539650116455-251d9a063595?w=600&q=80" alt="Hatshepsut" class="pharaoh-image">
+                    <div class="pharaoh-info">
+                        <h3 class="pharaoh-name">Hatshepsut</h3>
+                        <p class="pharaoh-title">The Female Pharaoh (c. 1479 BCE)</p>
+                        <p class="text-sm text-[#E6D5AC]/70 mt-2">One of history's first great female rulers. Built Deir el-Bahari temple.</p>
+                    </div>
+                </div>
+
+                <div class="pharaoh-card">
+                    <img src="https://images.unsplash.com/photo-1544967082-d9d25d867d66?w=600&q=80" alt="Akhenaten" class="pharaoh-image">
+                    <div class="pharaoh-info">
+                        <h3 class="pharaoh-name">Akhenaten</h3>
+                        <p class="pharaoh-title">The Heretic (c. 1353 BCE)</p>
+                        <p class="text-sm text-[#E6D5AC]/70 mt-2">Revolutionized Egypt with monotheistic worship of Aten, the sun disk.</p>
+                    </div>
+                </div>
+
+                <div class="pharaoh-card">
+                    <img src="https://images.unsplash.com/photo-1572252009286-268acec5ca0a?w=600&q=80" alt="Ramesses II" class="pharaoh-image">
+                    <div class="pharaoh-info">
+                        <h3 class="pharaoh-name">Ramesses II</h3>
+                        <p class="pharaoh-title">The Great (c. 1279 BCE)</p>
+                        <p class="text-sm text-[#E6D5AC]/70 mt-2">Ruled for 66 years. Built Abu Simbel. Signed the first peace treaty.</p>
+                    </div>
+                </div>
+
+                <div class="pharaoh-card">
+                    <img src="https://images.unsplash.com/photo-1568322445389-f64ac2515020?w=600&q=80" alt="Cleopatra" class="pharaoh-image">
+                    <div class="pharaoh-info">
+                        <h3 class="pharaoh-name">Cleopatra VII</h3>
+                        <p class="pharaoh-title">The Last Pharaoh (69—30 BCE)</p>
+                        <p class="text-sm text-[#E6D5AC]/70 mt-2">The final ruler of dynastic Egypt. Spoke nine languages. Allied with Rome.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hieroglyph Decoder -->
+    <section class="hieroglyph-section">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-5xl font-cinzel mb-8 text-[#D4AF37]">The Sacred Script</h2>
+            <p class="text-lg text-[#E6D5AC]/80 mb-12 font-inter">
+                Hover over the hieroglyphs to reveal their meanings. The writing system that endured for 3,500 years.
+            </p>
+            
+            <div class="hieroglyph-grid">
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Man</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Eye</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Lion</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Bird</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Scarab</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Reed</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Water</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">House</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Stool</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Life (Ankh)</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Boat</div>
+                </div>
+                <div class="hieroglyph-item">
+                    <div class="hieroglyph-symbol"></div>
+                    <div class="hieroglyph-meaning font-inter">Crown</div>
+                </div>
+            </div>
+            
+            <div class="mt-16 p-8 bg-[#D4AF37]/10 rounded-lg border border-[#D4AF37]/30">
+                <p class="text-xl italic text-[#E6D5AC]">
+                    "To speak the name of the dead is to make them live again."
+                </p>
+                <p class="text-sm mt-4 text-[#D4AF37] font-inter tracking-widest">— ANCIENT EGYPTIAN PROVERB</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="font-cinzel text-2xl text-[#D4AF37] mb-4">EGYPT</p>
+        <p class="text-[#E6D5AC]/60 font-inter text-sm">
+            A digital tribute to the eternal civilization of the Nile.<br>
+            From the dawn of history to the present day.
+        </p>
+        <div class="mt-8 flex justify-center gap-6 text-[#D4AF37]/50">
+            <span class="text-xs tracking-widest">3100 BCE — 2024 CE</span>
+        </div>
+    </footer>
+
+    <script>
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loader').classList.add('hidden');
+                initAnimations();
+            }, 1500);
+        });
+
+        // Initialize GSAP
+        gsap.registerPlugin(ScrollTrigger);
+
+        function initAnimations() {
+            // Hero animations
+            gsap.to('.hero-title', {
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                ease: "power3.out",
+                delay: 0.5
+            });
+            
+            gsap.to('.hero-subtitle', {
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                ease: "power3.out",
+                delay: 0.8
+            });
+            
+            gsap.to('.scroll-indicator', {
+                opacity: 1,
+                duration: 1,
+                delay: 2
+            });
+
+            // Intro section
+            gsap.to('#intro-text', {
+                scrollTrigger: {
+                    trigger: '#intro-text',
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                ease: "power2.out"
+            });
+
+            gsap.to('#intro-stats', {
+                scrollTrigger: {
+                    trigger: '#intro-stats',
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                },
+                opacity: 1,
+                y: 0,
+                duration: 1.5,
+                delay: 0.3,
+                ease: "power2.out"
+            });
+
+            // Timeline progress line
+            gsap.to('#timelineProgress', {
+                scrollTrigger: {
+                    trigger: '#timeline',
+                    start: 'top center',
+                    end: 'bottom center',
+                    scrub: true
+                },
+                height: '100%',
+                ease: "none"
+            });
+
+            // Era cards
+            gsap.utils.toArray('.era-card').forEach((card, i) => {
+                gsap.to(card, {
+                    scrollTrigger: {
+                        trigger: card,
+                        start: 'top 80%',
+                        toggleActions: 'play none none reverse'
+                    },
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    delay: i * 0.1,
+                    ease: "power2.out"
+                });
+            });
+
+            // Parallax effects
+            gsap.to('.moon', {
+                scrollTrigger: {
+                    trigger: '.hero-section',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                },
+                y: 100,
+                ease: "none"
+            });
+
+            gsap.to('.pyramid-silhouette', {
+                scrollTrigger: {
+                    trigger: '.hero-section',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                },
+                y: 50,
+                ease: "none"
+            });
+        }
+
+        // Interactive Map Functions
+        let activePopup = null;
+
+        function showLocation(location) {
+            // Hide previous popup
+            if (activePopup) {
+                activePopup.classList.remove('active');
+            }
+            
+            // Show new popup
+            const popup = document.getElementById(`popup-${location}`);
+            if (popup) {
+                popup.classList.add('active');
+                activePopup = popup;
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    popup.classList.remove('active');
+                    if (activePopup === popup) {
+                        activePopup = null;
+                    }
+                }, 5000);
+            }
+        }
+
+        // Close popups when clicking outside
+        document.getElementById('egyptMap').addEventListener('click', (e) => {
+            if (e.target.classList.contains('egypt-map')) {
+                if (activePopup) {
+                    activePopup.classList.remove('active');
+                    activePopup = null;
+                }
+            }
+        });
+
+        // Smooth scroll for any anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Pharaoh card 3D effect on mouse move
+        document.querySelectorAll('.pharaoh-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = (y - centerY) / 20;
+                const rotateY = (centerX - x) / 20;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
